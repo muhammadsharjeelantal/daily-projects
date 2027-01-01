@@ -8,7 +8,7 @@ New projects will be added here with their source directory, technology stack, a
 
 | Date | Project | Stack | Source | Live demo |
 | --- | --- | --- | --- | --- |
-| — | Portfolio setup | HTML, CSS | [Home](index.html) | Deployment pending |
+| — | Portfolio setup | HTML, CSS | [Home](index.html) | [Live portfolio](https://muhammadsharjeelantal.github.io/daily-projects/) |
 
 ## How this repository works
 
