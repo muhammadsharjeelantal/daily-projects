@@ -181,3 +181,15 @@ h2 { font-size:clamp(2.15rem,4.6vw,3.55rem);line-height:1.12;letter-spacing:-.04
   html:not(.js-enabled) .filter-bar { display:none }
 }
 
+
+/* Word Loom — original, decorative letter-wheel preview */
+.word-art { --art-bg:#483025;--art-ink:#ffda9b }
+.word-stage { display:flex;align-items:center;justify-content:center;gap:14px;width:82%;max-width:250px;padding:10px 8px;transition:transform .28s }
+.word-cross { display:grid;grid-template-columns:repeat(4,1fr);gap:3px;flex:1;max-width:111px }
+.word-cross b { display:grid;place-items:center;aspect-ratio:1;border-radius:4px;background:#ffe6b4;color:#563c2b;font:750 .75rem var(--mono);box-shadow:0 2px 2px #140a0735 }
+.word-cross b:empty { visibility:hidden }
+.word-wheel { position:relative;flex-shrink:0;width:90px;height:90px;border-radius:50%;background:#5a3527;border:3px solid #d19b59;box-shadow:0 8px 16px #1c100b70 }
+.word-wheel i { position:absolute;z-index:2;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#f6d799;color:#593a2b;font:750 .76rem var(--mono);font-style:normal;transform:translate(-50%,-50%); }
+.word-wheel i:nth-child(1) { left:50%;top:15% }.word-wheel i:nth-child(2) { left:85%;top:50% }.word-wheel i:nth-child(3) { left:50%;top:85% }.word-wheel i:nth-child(4) { left:15%;top:50% }
+.word-wheel svg { position:absolute;inset:0;width:100%;height:100%;color:#f6c87b }
+@media(max-width:350px){ .word-stage { gap:9px }.word-wheel { width:75px;height:75px }.word-wheel i { width:20px;height:20px } }
