@@ -31,5 +31,9 @@ Live demo directory: [Open the portfolio](https://muhammadsharjeelantal.github.i
 | SkillBridge | Online course registration | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/skillbridge/) |
 | Flavor Spot | Food ordering website | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/flavor-spot/) |
 | Everyday Collective | Online shopping store | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/everyday-collective/) |
+| MoodFlix | Browser ML inference and movie ranking (educational) | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/moodflix/) |
+| Portfolio AI Advisor | Historical browser simulation, not financial advice | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/portfolio-ai-advisor/) |
 
 The two calculators share a faithful browser adaptation rather than a hosted desktop UI or Flask backend. The Employee Logger demo uses fictional data. The three coursework website demos are cleaned public browser copies only; original repositories and submission files remain private. No paid hosting is used for these static demos.
+
+MoodFlix uses the original fitted classifier and transformed MovieLens catalog in the browser; private coursework and presentation files are not included. Portfolio AI Advisor uses historical inputs and real optimization algorithms in a client-side adaptation of the original Streamlit app. Both run without servers, API fees or paid hosting.

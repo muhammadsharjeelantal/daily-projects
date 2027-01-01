@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoodFlix — Movie recommendation based on emotion</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./" aria-label="MoodFlix home"><span class="logo">M<span>▶</span></span><span>Mood<span class="accent">Flix</span></span></a>
+  <div class="nav-right"><span class="statusdot"></span> Browser demo <span class="navsep"></span> <a href="#about">How it works</a></div>
+</header>
+<main class="shell">
+<section class="hero">
+  <div>
+    <span class="eyebrow"><span class="bullet"></span> Emotion-aware recommendation</span>
+    <h1>Find a movie for<br> <em>the way you feel.</em></h1>
+    <p>Choose a mood or describe your day. Our machine learning model finds your emotion and recommends films that match it.</p>
+    <div class="proof"><span><b>3,649</b> films</span><span><b>6</b> emotions</span><span><b>0</b> sign-ups</span></div>
+  </div>
+  <div class="heroArt" aria-hidden="true">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="slab back"><span>THE<br>FEELING</span></div><div class="slab front"><span class="tiny">THE MOODFLIX EXPERIENCE</span><div class="play">▶</div><span class="tiny">A film for every feeling</span></div><div class="twinkle">✦</div>
+  </div>
+</section>
+<div class="layout">
+<section class="control panel" aria-labelledby="controls-title">
+  <div class="section-kicker">01 / PERSONALIZE</div>
+  <h2 id="controls-title">Your mood</h2>
+  <p class="small muted">Pick one option to begin.</p>
+  <form method="POST" action="#" onsubmit="return false;">
+    <div class="tabs">
+      <label><input type="radio" name="mode" value="manual" checked><span>Choose emotion</span></label>
+      <label><input type="radio" name="mode" value="text" ><span>Describe it</span></label>
+    </div>
+    <div id="manual-field" class="mood-grid">
+      
+      <label class="mood mood-joy">
+        <input type="radio" name="mood" value="joy" checked>
+        <span><i aria-hidden="true">☀</i>Joy</span>
+      </label>
+      
+      <label class="mood mood-sadness">
+        <input type="radio" name="mood" value="sadness" >
+        <span><i aria-hidden="true">☂</i>Sadness</span>
+      </label>
+      
+      <label class="mood mood-anger">
+        <input type="radio" name="mood" value="anger" >
+        <span><i aria-hidden="true">⚡</i>Anger</span>
+      </label>
+      
+      <label class="mood mood-fear">
+        <input type="radio" name="mood" value="fear" >
+        <span><i aria-hidden="true">☾</i>Fear</span>
+      </label>
+      
+      <label class="mood mood-surprise">
+        <input type="radio" name="mood" value="surprise" >
+        <span><i aria-hidden="true">✷</i>Surprise</span>
+      </label>
+      
+      <label class="mood mood-neutral">
+        <input type="radio" name="mood" value="neutral" >
+        <span><i aria-hidden="true">◐</i>Neutral</span>
+      </label>
+      
+    </div>
+    <div id="text-field">
+      <label class="field-label" for="emotion-text">How are you feeling right now?</label>
+      <textarea name="text" id="emotion-text" rows="4" maxlength="500" placeholder="e.g. I am so excited for the weekend!"></textarea>
+      <p class="small muted">An English-language model estimates one of six emotions.</p>
+    </div>
+    <label class="field-label" for="intent">Movie experience</label>
+    <select name="intent" id="intent"><option value="match" selected>Match my mood</option><option value="uplift" >Lift my mood</option></select>
+    <div class="filter-grid">
+      <div><label class="field-label" for="decade">Release period</label><select name="decade" id="decade">
+        <option value="all" selected>Any year</option><option value="pre1990" >Before 1990</option><option value="1990" >1990s</option><option value="2000" >2000s</option><option value="2010" >2010–2018</option>
+      </select></div>
+      <div><label class="field-label" for="min_rating">Min. rating</label><select name="min_rating" id="min_rating">
+        <option value="0" selected>Any rating</option><option value="3" >3.0+</option><option value="3.5" >3.5+</option><option value="4" >4.0+</option>
+      </select></div>
+    </div>
+    <label class="field-label" for="limit">Number of films</label>
+    <select name="limit" id="limit"><option >3</option><option selected>6</option><option >9</option><option >12</option></select>
+    <button class="primary" type="submit">Find my movies <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="privacy"><span>◎</span> Your text is processed in this browser, not sent to a server by this demo. Avoid entering sensitive details.</div>
+</section>
+<section class="results" aria-labelledby="results-title">
+  <div class="result-top">
+    <div><div class="section-kicker">02 / YOUR RECOMMENDATIONS</div><h2 id="results-title">Picked for Joy</h2></div>
+    <span class="pill mood-joy"><span>☀</span> Joy</span>
+  </div>
+  
+  
+  <p class="result-desc">Feel-good stories and uplifting adventures. Ranked using genre fit and community ratings.</p>
+  <div class="movie-grid">
+  
+    <article class="movie-card">
+      <div class="poster poster-0" aria-hidden="true">
+        <div class="poster-line"></div><div class="poster-circle"></div><div class="poster-diamond"></div>
+        <span class="rank">NO. 01</span>
+        <span class="poster-mark">✦</span>
+        <span class="match">95% match score</span>
+      </div>
+      <div class="movie-body">
+        <h3>The Princess Bride</h3>
+        <div class="movie-meta"><span>1987</span> <span class="stars">★ 4.23 / 5</span></div>
+        <div class="genres"><span>Action</span><span>Adventure</span><span>Comedy</span></div>
+        <p><span class="reason-dot"></span>Comedy fits joy · 142 ratings</p>
+      </div>
+    </article>
+  
+    <article class="movie-card">
+      <div class="poster poster-1" aria-hidden="true">
+        <div class="poster-line"></div><div class="poster-circle"></div><div class="poster-diamond"></div>
+        <span class="rank">NO. 02</span>
+        <span class="poster-mark">✦</span>
+        <span class="match">94% match score</span>
+      </div>
+      <div class="movie-body">
+        <h3>Amelie (Fabuleux destin d&#39;Amélie Poulain, Le)</h3>
+        <div class="movie-meta"><span>2001</span> <span class="stars">★ 4.18 / 5</span></div>
+        <div class="genres"><span>Comedy</span><span>Romance</span></div>
+        <p><span class="reason-dot"></span>Comedy fits joy · 120 ratings</p>
+      </div>
+    </article>
+  
+    <article class="movie-card">
+      <div class="poster poster-2" aria-hidden="true">
+        <div class="poster-line"></div><div class="poster-circle"></div><div class="poster-diamond"></div>
+        <span class="rank">NO. 03</span>
+        <span class="poster-mark">✦</span>
+        <span class="match">94% match score</span>
+      </div>
+      <div class="movie-body">
+        <h3>Monty Python and the Holy Grail</h3>
+        <div class="movie-meta"><span>1975</span> <span class="stars">★ 4.16 / 5</span></div>
+        <div class="genres"><span>Adventure</span><span>Comedy</span><span>Fantasy</span></div>
+        <p><span class="reason-dot"></span>Comedy fits joy · 136 ratings</p>
+      </div>
+    </article>
+  
+    <article class="movie-card">
+      <div class="poster poster-3" aria-hidden="true">
+        <div class="poster-line"></div><div class="poster-circle"></div><div class="poster-diamond"></div>
+        <span class="rank">NO. 04</span>
+        <span class="poster-mark">✦</span>
+        <span class="match">94% match score</span>
+      </div>
+      <div class="movie-body">
+        <h3>Back to the Future</h3>
+        <div class="movie-meta"><span>1985</span> <span class="stars">★ 4.04 / 5</span></div>
+        <div class="genres"><span>Adventure</span><span>Comedy</span><span>Sci-Fi</span></div>
+        <p><span class="reason-dot"></span>Comedy fits joy · 171 ratings</p>
+      </div>
+    </article>
+  
+    <article class="movie-card">
+      <div class="poster poster-4" aria-hidden="true">
+        <div class="poster-line"></div><div class="poster-circle"></div><div class="poster-diamond"></div>
+        <span class="rank">NO. 05</span>
+        <span class="poster-mark">✦</span>
+        <span class="match">93% match score</span>
+      </div>
+      <div class="movie-body">
+        <h3>The Graduate</h3>
+        <div class="movie-meta"><span>1967</span> <span class="stars">★ 4.06 / 5</span></div>
+        <div class="genres"><span>Comedy</span><span>Drama</span><span>Romance</span></div>
+        <p><span class="reason-dot"></span>Comedy fits joy · 79 ratings</p>
+      </div>
+    </article>
+  
+    <article class="movie-card">
+      <div class="poster poster-5" aria-hidden="true">
+        <div class="poster-line"></div><div class="poster-circle"></div><div class="poster-diamond"></div>
+        <span class="rank">NO. 06</span>
+        <span class="poster-mark">✦</span>
+        <span class="match">93% match score</span>
+      </div>
+      <div class="movie-body">
+        <h3>The Philadelphia Story</h3>
+        <div class="movie-meta"><span>1940</span> <span class="stars">★ 4.31 / 5</span></div>
+        <div class="genres"><span>Comedy</span><span>Drama</span><span>Romance</span></div>
+        <p><span class="reason-dot"></span>Comedy fits joy · 29 ratings</p>
+      </div>
+    </article>
+  
+  </div>
+  <div class="footnote">Ratings and catalog reflect the September 2018 MovieLens dataset (non-commercial research use; see source licenses below). Match score is a ranking heuristic, not a probability of enjoying a film.</div>
+</section>
+</div>
+<section id="about" class="about panel">
+  <div><span class="section-kicker">BEHIND THE MODEL</span><h2>Simple, explainable machine learning.</h2><p class="muted">English text → TF-IDF word features → logistic regression emotion estimate → mood-to-genre matching → rating-aware recommendations.</p></div>
+  <div class="metric"><strong>70.6%</strong><span>held-out accuracy</span></div>
+  <div class="metric"><strong>0.611</strong><span>held-out macro F1</span></div>
+  <div class="aboutnote">Measured on held-out GoEmotions text, not movie satisfaction. This is an educational mood estimate, not a mental-health assessment. Manual selection remains available.</div>
+</section>
+<footer><span>MoodFlix · Educational, non-commercial browser adaptation</span><span><a href="https://grouplens.org/datasets/movielens/latest/">MovieLens</a> · <a href="https://github.com/google-research/google-research/tree/master/goemotions">GoEmotions</a> · <a href="MOVIELENS-LICENSE.txt">Dataset license</a> · <a href="DATA_SOURCES.md">Attribution</a></span></footer>
+</main>
+<script>
+(function() {
+  const radios = document.querySelectorAll('input[name="mode"]');
+  const manual = document.querySelector('#manual-field');
+  const text = document.querySelector('#text-field');
+  function update() {
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    manual.hidden = mode !== 'manual';
+    text.hidden = mode !== 'text';
+  }
+  radios.forEach(r => r.addEventListener('change', update)); update();
+})();
+</script>
+
+<script src="model-header.js"></script>
+<script src="model-idf.js"></script>
+<script src="model-weight-0.js"></script>
+<script src="model-weight-1.js"></script>
+<script src="model-weight-2.js"></script>
+<script src="model-weight-3.js"></script>
+<script src="model-weight-4.js"></script>
+<script src="model-weight-5.js"></script>
+<script src="catalog-0.js"></script>
+<script src="catalog-1.js"></script>
+<script src="catalog-2.js"></script>
+<script src="catalog-3.js"></script>
+<script src="catalog-4.js"></script>
+<script src="catalog-5.js"></script>
+<script src="catalog-6.js"></script>
+<script src="catalog-7.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
