@@ -1,5 +1,7 @@
 # Daily Projects
 
+[Explore Muhammad Sharjeel’s professional personal portfolio](https://muhammadsharjeelantal.github.io/daily-projects/portfolio/).
+
 A collection of working, original software demos built one project at a time: web applications, browser games, mobile-friendly apps, and developer tools.
 
 ## Project index
