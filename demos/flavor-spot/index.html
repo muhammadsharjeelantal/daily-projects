@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flavor Spot | Online Food Ordering</title>
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="#home">Flavor<span>Spot</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+      aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#offers">Special Offers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main id="home">
+  <div id="foodCarousel" class="carousel slide" aria-label="Featured dishes">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="0"
+        class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="1"
+        aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="2"
+        aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="assets/pizza.jpg" class="d-block w-100 hero-image" alt="Freshly baked pizza">
+        <div class="carousel-caption">
+          <p class="eyebrow">FRESH FROM THE OVEN</p>
+          <h1>Good food.<br>Great moods.</h1>
+          <p>Hand-stretched pizza, rich tomato sauce and melted cheese.</p>
+          <a class="btn btn-primary" href="#menu">Explore our menu</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/burger.jpg" class="d-block w-100 hero-image" alt="Juicy beef cheeseburger">
+        <div class="carousel-caption">
+          <p class="eyebrow">SOMETHING TO CRAVE</p>
+          <h2>Stacked with flavor.</h2>
+          <p>Our signature beef burger, finished with our house sauce.</p>
+          <a class="btn btn-primary" href="#menu">Explore our menu</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="assets/pasta.jpg" class="d-block w-100 hero-image" alt="Creamy pasta with herbs and mushrooms">
+        <div class="carousel-caption">
+          <p class="eyebrow">COMFORT ON A PLATE</p>
+          <h2>Twirl into dinner.</h2>
+          <p>Silky pasta with a creamy sauce, mushrooms and fresh herbs.</p>
+          <a class="btn btn-primary" href="#menu">Explore our menu</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#foodCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#foodCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+  <section class="container menu-section" id="menu">
+    <p class="eyebrow text-center">THE FLAVOR SPOT FAVORITES</p>
+    <h2 class="section-title text-center">Our Popular Dishes</h2>
+    <p class="text-center intro">Freshly prepared, generously served. Pick your favorite.</p>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="assets/pizza.jpg" class="card-img-top" alt="Oven-baked cheese pizza">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title">Classic Cheese Pizza</h3>
+            <p class="card-text">Golden crust, tomato sauce and three kinds of melted cheese.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong>Rs. 1,250</strong>
+              <button class="btn btn-primary" type="button" data-bs-toggle="modal"
+                data-bs-target="#orderModal" data-dish="Classic Cheese Pizza" data-price="1250">Order Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="assets/burger.jpg" class="card-img-top" alt="Signature beef cheeseburger">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title">Signature Burger</h3>
+            <p class="card-text">Juicy beef, fresh greens, cheese and our special house sauce.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong>Rs. 850</strong>
+              <button class="btn btn-primary" type="button" data-bs-toggle="modal"
+                data-bs-target="#orderModal" data-dish="Signature Burger" data-price="850">Order Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100">
+          <img src="assets/pasta.jpg" class="card-img-top" alt="Creamy mushroom pasta">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title">Creamy Mushroom Pasta</h3>
+            <p class="card-text">Tender pasta, creamy garlic sauce, mushrooms and herbs.</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong>Rs. 1,050</strong>
+              <button class="btn btn-primary" type="button" data-bs-toggle="modal"
+                data-bs-target="#orderModal" data-dish="Creamy Mushroom Pasta" data-price="1050">Order Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p id="orderStatus" class="alert alert-success mt-4 d-none" role="status"></p>
+  </section>
+  <section id="offers" class="container pb-5">
+    <div class="offer">
+      <div><p class="eyebrow">SPECIAL OFFERS</p><h2>Make it a meal.</h2>
+        <p class="mb-0">Ask about our featured weekend combos and meal deals.</p></div>
+      <a href="#menu" class="btn btn-light">Find your favorite</a>
+    </div>
+  </section>
+  <section id="about" class="container about-section pb-5">
+    <p class="eyebrow">ABOUT US</p>
+    <h2 class="section-title">Made for the love of food.</h2>
+    <p>Flavor Spot is a fictional local kitchen serving the comfort dishes you love.
+      This educational ordering demo showcases our menu and lets you preview an order
+      without making a real purchase.</p>
+  </section>
+</main>
+<footer id="contact" class="py-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-6">
+        <h2 class="footer-brand">Flavor<span>Spot</span></h2>
+        <p>Good food, good company and memorable flavors.</p>
+        <small>Educational website demo. No real orders are sent.</small>
+      </div>
+      <div class="col-md-3"><h3>Contact Us</h3>
+        <p>Islamabad, Pakistan<br><a href="mailto:flavor-spot@example.com">flavor-spot@example.com</a><br>+92 300 0000000 (demo)</p>
+      </div>
+      <div class="col-md-3"><h3>Follow us</h3>
+        <p><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><br>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></p>
+        <small>Example social links</small>
+      </div>
+    </div>
+    <hr><small>© 2027 Flavor Spot. Educational demo.</small>
+  </div>
+</footer>
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="orderTitle">Order preview</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <p id="chosenDish" class="fw-bold mb-2"></p><p id="chosenPrice"></p>
+        <p class="text-muted small mb-0">Demo only. No payment or personal information is collected.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button id="confirmOrder" type="button" class="btn btn-primary" data-bs-dismiss="modal">Confirm demo order</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

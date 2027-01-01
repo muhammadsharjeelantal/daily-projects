@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- AngularJS: ng-app bootstraps the employeeApp module on this page -->
+<html lang="en" ng-app="employeeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Employee Logger</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- AngularJS: ng-controller attaches DashboardController to this page -->
+<body ng-controller="DashboardController">
+
+    <!-- ================================================================
+         NAVBAR — Bootstrap + jQuery active link highlight
+         ================================================================ -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+        <a class="navbar-brand" href="index.html">&#9749; Employee Logger</a>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarContent" aria-label="Toggle navigation" aria-controls="navbarContent" aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ml-auto">
+                <!-- jQuery sets .active on the link matching the current filename -->
+                <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="attendance.html">Attendance</a></li>
+                <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================================================================
+         MAIN CONTENT
+         ================================================================ -->
+    <div class="container main-content">
+        <div class="alert alert-light border" role="note">Public demonstration with fictional employees and tasks. Changes are saved only in this browser. Do not enter real personal data.</div>
+
+        <div class="section-card">
+            <h2 class="section-title">Dashboard</h2>
+            <p class="section-subtitle">Attendance and task counts update as you use the app.</p>
+
+            <!-- Bootstrap Grid: 3 columns desktop, stack on mobile -->
+            <div class="row">
+
+                <!-- Stat Card 1: Total Employees -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-icon">&#128101;</span>
+                        <!-- AngularJS: ng-bind updates this number whenever employees array changes -->
+                        <div class="stat-number" ng-bind="totalEmployees()">0</div>
+                        <div class="stat-label">Total Employees</div>
+                    </div>
+                </div>
+
+                <!-- Stat Card 2: Present Today -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-icon">&#9989;</span>
+                        <!-- AngularJS: ng-bind re-evaluates presentCount() on digest -->
+                        <div class="stat-number green" ng-bind="presentCount()">0</div>
+                        <div class="stat-label">Present Today</div>
+                    </div>
+                </div>
+
+                <!-- Stat Card 3: Pending Tasks -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="stat-card">
+                        <span class="stat-icon">&#9203;</span>
+                        <div class="stat-number brick" ng-bind="pendingCount()">0</div>
+                        <div class="stat-label">Pending Tasks</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick navigation to other sections -->
+            <hr style="border-color: #d9cdbf; margin: 8px 0 24px;">
+            <h5 style="color: var(--text-mid); font-weight: 600; margin-bottom: 14px;">Quick Actions</h5>
+            <a href="attendance.html" class="quick-link mr-3 mb-2">&#128203; Update Attendance</a>
+            <a href="tasks.html"      class="quick-link mb-2">&#9989; Manage Tasks</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        Employee Logger &mdash; Demo only. All records are fictional; changes stay in your browser.
+    </footer>
+
+    <!-- Script loading order: jQuery → Bootstrap JS → AngularJS → app.js -->
+    <script src="vendor/jquery.min.js"></script>
+    <script src="vendor/bootstrap.bundle.min.js"></script>
+    <script src="vendor/angular.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
+

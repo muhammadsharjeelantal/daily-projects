@@ -18,3 +18,18 @@ New projects will be added here with their source directory, technology stack, a
 - Demos are educational or portfolio prototypes that use fictional/public data and do not collect personal information.
 
 The daily project schedule starts January 2, 2027.
+
+## Existing project demos
+
+Live demo directory: [Open the portfolio](https://muhammadsharjeelantal.github.io/daily-projects/).
+
+| Project | Demo type | Live demo |
+| --- | --- | --- |
+| Scientific Calculator | Desktop and CLI calculator | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/scientific-calculator/) |
+| Scientific Calculator Web | Flask calculator project | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/scientific-calculator/) |
+| Employee Logger | Employee management | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/employee-logger/) |
+| SkillBridge | Online course registration | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/skillbridge/) |
+| Flavor Spot | Food ordering website | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/flavor-spot/) |
+| Everyday Collective | Online shopping store | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/demos/everyday-collective/) |
+
+The two calculators share a faithful browser adaptation rather than a hosted desktop UI or Flask backend. The Employee Logger demo uses fictional data. The three coursework website demos are cleaned public browser copies only; original repositories and submission files remain private. No paid hosting is used for these static demos.

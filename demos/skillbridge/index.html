@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Course Registration | SkillBridge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="#" class="brand">SkillBridge <span>TRAINING INSTITUTE</span></a>
+    <span class="badge">OPEN FOR ENROLLMENT</span>
+  </header>
+  <main class="layout">
+    <aside class="intro">
+      <p class="eyebrow">LEARN SOMETHING NEW</p>
+      <h1>Online Course Registration</h1>
+      <p>Build practical skills for your future. Choose a course and a
+        learning mode that works for you.</p>
+      <ol>
+        <li>Share your basic details</li>
+        <li>Choose a course and learning mode</li>
+        <li>Submit your registration</li>
+      </ol>
+      <p class="note">Educational demo only. No personal information is sent.</p>
+    </aside>
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Register for a course</h2>
+      <p class="muted">Complete all required fields to get started.</p>
+      <form id="registration">
+        <div class="grid">
+          <div>
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Ali Khan"
+                   autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com"
+                   autocomplete="email" required>
+          </div>
+          <div>
+            <label for="phone">Phone Number *</label>
+            <input id="phone" name="phone" type="tel" placeholder="0300 1234567"
+                   autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="dob">Date of Birth *</label>
+            <input id="dob" name="dob" type="date" required>
+          </div>
+          <fieldset>
+            <legend>Gender *</legend>
+            <label class="choice"><input type="radio" name="gender" value="Male" required> Male</label>
+            <label class="choice"><input type="radio" name="gender" value="Female"> Female</label>
+            <label class="choice"><input type="radio" name="gender" value="Other"> Other</label>
+          </fieldset>
+          <div>
+            <label for="course">Select Course *</label>
+            <select id="course" name="course" required>
+              <option value="">Choose your course</option>
+              <option>Web Development</option>
+              <option>Graphic Design</option>
+              <option>Python Programming</option>
+              <option>Digital Marketing</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="wide">
+          <legend>Preferred Learning Mode</legend>
+          <label class="choice"><input type="checkbox" name="mode" value="Online"> Online</label>
+          <label class="choice"><input type="checkbox" name="mode" value="On-campus"> On-campus</label>
+        </fieldset>
+        <label for="address">Address *</label>
+        <textarea id="address" name="address" rows="2"
+                  placeholder="Enter your street, city and postal code" required></textarea>
+        <div class="actions">
+          <button type="submit">Submit Registration</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+  <footer>SkillBridge Training Institute &copy; 2027 &middot; Course registration demo</footer>
+  <script>
+    const form = document.getElementById('registration');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = 'Registration completed in demo mode. No data was sent.';
+      status.hidden = false;
+    });
+    form.addEventListener('reset', function () {
+      status.hidden = true;
+      status.textContent = '';
+    });
+  </script>
+</body>
+</html>

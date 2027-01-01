@@ -1,0 +1,53 @@
+:root {
+  --cream: #fff9ed;
+  --ink: #27241f;
+  --red: #a32c24;
+  --gold: #ffd88a;
+}
+body { background: var(--cream); color: var(--ink); font-family: Arial, sans-serif; }
+.navbar, footer { background: #24211d; }
+.navbar { padding: 15px 0; }
+.navbar-brand, .footer-brand { font-family: Georgia, serif; font-size: 2rem; font-weight: bold; }
+.navbar-brand span, .footer-brand span { color: var(--gold); }
+.navbar .nav-link { color: #fff7e9; font-weight: 500; }
+.navbar .nav-link:hover, footer a:hover { color: var(--gold); }
+.hero-image { height: 430px; object-fit: cover; object-position: 55% 52%; }
+.carousel-item::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(25,16,11,.90), rgba(25,16,11,.35) 65%, rgba(25,16,11,.1));
+}
+.carousel-caption { z-index: 2; inset: auto 12% 17%; text-align: left; max-width: 620px; }
+.carousel-caption h1, .carousel-caption h2 { font: bold clamp(2rem, 5vw, 4.25rem)/1.02 Georgia, serif; }
+.carousel-caption p:not(.eyebrow) { font-size: 1.1rem; max-width: 440px; }
+.eyebrow { color: var(--red); font-size: .76rem; letter-spacing: .16em; font-weight: 700; }
+.carousel-caption .eyebrow, .offer .eyebrow { color: var(--gold); }
+.carousel-control-prev, .carousel-control-next { width: 8%; z-index: 3; }
+.carousel-indicators { z-index: 4; }
+.btn-primary { --bs-btn-bg: #a32c24; --bs-btn-border-color: #a32c24;
+  --bs-btn-hover-bg: #7e1e19; --bs-btn-hover-border-color: #7e1e19;
+  --bs-btn-active-bg: #681b17; --bs-btn-active-border-color: #681b17;
+  border-radius: .5rem; font-weight: 600; }
+.menu-section { padding-top: 42px; padding-bottom: 48px; }
+.section-title, .offer h2 { font: 700 clamp(1.8rem, 3vw, 2.65rem)/1.15 Georgia, serif; }
+.intro, .card-text { color: #625a53; }
+.card { border: 1px solid #eadfd0; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 18px #37231812; }
+.card-img-top { height: 210px; object-fit: cover; }
+.card-body { padding: 21px; }
+.card-title { font: 700 1.35rem Georgia, serif; }
+.card strong { font-size: 1.1rem; color: var(--red); }
+.offer { border-radius: 16px; background: #a32c24; color: white; padding: 32px;
+  display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.offer .btn { flex-shrink: 0; }
+.about-section { max-width: 960px; text-align: center; }
+footer { color: #fff7e9; }
+footer a { color: #fff7e9; overflow-wrap: anywhere; }
+footer h3 { font-size: 1.1rem; font-weight: bold; }
+@media (max-width: 767px) {
+  .navbar-brand { font-size: 1.6rem; }
+  .hero-image { height: 390px; }
+  .carousel-caption { inset: auto 12% 15%; }
+  .carousel-caption p:not(.eyebrow) { font-size: .98rem; }
+  .carousel-item::after { background: linear-gradient(90deg, #21130fdf, #21130f42); }
+  .card-img-top { height: 210px; }
+  .offer { flex-direction: column; align-items: flex-start; padding: 24px; }
+}

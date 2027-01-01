@@ -1,0 +1,8 @@
+[
+  { "id": "DEMO-01", "name": "Demo Engineering 1",   "department": "Engineering", "status": "Present" },
+  { "id": "DEMO-02", "name": "Demo HR 2",    "department": "HR",          "status": "Absent"  },
+  { "id": "DEMO-03", "name": "Demo Finance 3",  "department": "Finance",     "status": "Present" },
+  { "id": "DEMO-04", "name": "Demo Marketing 4",    "department": "Marketing",   "status": "Present" },
+  { "id": "DEMO-05", "name": "Demo Engineering 5",  "department": "Engineering", "status": "Absent"  }
+]
+

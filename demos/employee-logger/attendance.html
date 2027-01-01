@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="employeeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance | Employee Logger</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- AngularJS: AttendanceController manages the employee list and attendance -->
+<body ng-controller="AttendanceController">
+
+    <!-- ================================================================
+         NAVBAR
+         ================================================================ -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+        <a class="navbar-brand" href="index.html">&#9749; Employee Logger</a>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarContent" aria-label="Toggle navigation" aria-controls="navbarContent" aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="attendance.html">Attendance</a></li>
+                <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!--main-->
+    <div class="container main-content">
+        <div class="alert alert-light border" role="note">Public demonstration with fictional employees and tasks. Changes are saved only in this browser. Do not enter real personal data.</div>
+
+        <div class="section-card">
+            <h2 class="section-title">Attendance</h2>
+            <p class="section-subtitle">Mark employees as Present or Absent. Changes save automatically.</p>
+
+            <!-- Controls row: search input (jQuery) + Mark All Present (jQuery) -->
+            <div class="row mb-3 align-items-center">
+                <div class="col-md-6 mb-2 mb-md-0">
+                    <!-- jQuery: .keyup() on this input filters table rows in real time -->
+                    <input type="text" id="searchEmployee" class="form-control" aria-label="Search fictional employees"
+                           placeholder="&#128269;  Search employee by name...">
+                </div>
+                <div class="col-md-6 text-md-right">
+                    <!-- jQuery click handler (app.js) reaches into Angular scope and calls markAllPresent() -->
+                    <button id="markAllPresent">&#9989; Mark All Present</button>
+                </div>
+            </div>
+
+            <!-- Bootstrap: table-responsive wraps table for small screens -->
+            <div class="table-responsive">
+                <table class="table table-hover attendance-table" id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <!-- AngularJS: ng-repeat renders one <tr> per employee in the array -->
+                        <tr ng-repeat="employee in employees">
+                            <td ng-bind="employee.id"></td>
+                            <td ng-bind="employee.name"></td>
+                            <td ng-bind="employee.department"></td>
+                            <td>
+                                <!-- AngularJS: ng-if shows the correct badge based on status -->
+                                <span ng-if="employee.status === 'Present'" class="badge badge-present">Present</span>
+                                <span ng-if="employee.status === 'Absent'"  class="badge badge-absent">Absent</span>
+                            </td>
+                            <td>
+                                <!-- AngularJS: ng-model two-way binds the select to employee.status -->
+                                <!-- ng-change fires saveAttendance() to persist to localStorage -->
+                                <select class="form-control status-select"
+                                        ng-model="employee.status"
+                                        ng-change="saveAttendance()">
+                                    <option value="Present">Present</option>
+                                    <option value="Absent">Absent</option>
+                                </select>
+                            </td>
+                        </tr>
+
+                        <!-- AngularJS: ng-if shows loading message while AJAX is in progress -->
+                        <tr ng-if="employees.length === 0">
+                            <td colspan="5" class="text-center py-3" style="color: var(--text-light);">
+                                &#8987; Loading employee data via AJAX&hellip;
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        Employee Logger &mdash; Demo only. All records are fictional; changes stay in your browser.
+    </footer>
+
+    <script src="vendor/jquery.min.js"></script>
+    <script src="vendor/bootstrap.bundle.min.js"></script>
+    <script src="vendor/angular.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
+

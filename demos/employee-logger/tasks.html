@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="employeeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks | Employee Logger</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- AngularJS: TaskController manages the full task lifecycle -->
+<body ng-controller="TaskController">
+
+    <!-- ================================================================
+         NAVBAR
+         ================================================================ -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+        <a class="navbar-brand" href="index.html">&#9749; Employee Logger</a>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarContent" aria-label="Toggle navigation" aria-controls="navbarContent" aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="attendance.html">Attendance</a></li>
+                <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================================================================
+         MAIN CONTENT
+         ================================================================ -->
+    <div class="container main-content">
+        <div class="alert alert-light border" role="note">Public demonstration with fictional employees and tasks. Changes are saved only in this browser. Do not enter real personal data.</div>
+
+        <!-- ---- Add New Task Form ---- -->
+        <div class="section-card">
+            <h2 class="section-title">Task Management</h2>
+            <p class="section-subtitle">
+                Assign tasks to employees, set priority and due dates, then track completion.
+                Tasks are saved to localStorage so counts are reflected on the Dashboard.
+            </p>
+
+            <!-- Bootstrap card for the form -->
+            <div class="card task-form-card mb-4">
+                <div class="card-header">&#43; Add New Task</div>
+                <div class="card-body">
+
+                    <!-- AngularJS: ng-submit handles form submission without page reload -->
+                    <form ng-submit="addTask()" name="taskForm" novalidate>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Task Title <span style="color:var(--brick)">*</span></label>
+                                    <!-- AngularJS: ng-model binds input to newTask.title -->
+                                    <input type="text" class="form-control"
+                                           ng-model="newTask.title"
+                                           placeholder="e.g. Prepare Quarterly Report">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Assign To</label>
+                                    <!-- AngularJS: ng-model binds select; ng-repeat fills options from employees -->
+                                    <select class="form-control" ng-model="newTask.assignedTo">
+                                        <option value="">-- Select Employee --</option>
+                                        <option ng-repeat="emp in employees" ng-value="emp.name">{{emp.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Due Date <span style="color:var(--brick)">*</span></label>
+                                    <!-- AngularJS: ng-model binds date input to newTask.dueDate -->
+                                    <input type="date" class="form-control" ng-model="newTask.dueDate">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Priority</label>
+                                    <!-- AngularJS: radio buttons all share ng-model newTask.priority -->
+                                    <div class="priority-group">
+                                        <label class="priority-radio">
+                                            <input type="radio" ng-model="newTask.priority" value="Low">
+                                            <span class="badge badge-low">Low</span>
+                                        </label>
+                                        <label class="priority-radio">
+                                            <input type="radio" ng-model="newTask.priority" value="Medium">
+                                            <span class="badge badge-medium">Medium</span>
+                                        </label>
+                                        <label class="priority-radio">
+                                            <input type="radio" ng-model="newTask.priority" value="High">
+                                            <span class="badge badge-high">High</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" ng-model="newTask.description"
+                                      rows="3" placeholder="Optional task description&hellip;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mr-2">&#43; Add Task</button>
+                        <button type="button" class="btn btn-outline-secondary" ng-click="clearForm()">Clear</button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- ---- Filter bar: Status + Priority ---- -->
+            <div class="row mb-3 align-items-end">
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <label class="mb-1" style="font-weight:600; color:var(--text-mid);">Filter by Status</label>
+                    <!-- AngularJS: ng-model updates statusFilter; getFilteredTasks() reads it -->
+                    <select class="form-control" ng-model="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <label class="mb-1" style="font-weight:600; color:var(--text-mid);">Filter by Priority</label>
+                    <!-- AngularJS: ng-model updates priorityFilter; getFilteredTasks() reads it -->
+                    <select class="form-control" ng-model="priorityFilter">
+                        <option value="">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="col-md-4 text-md-right mt-1">
+                    <span style="color:var(--text-light); font-size:0.88rem;"
+                          ng-bind="getFilteredTasks().length + ' task(s) shown'"></span>
+                </div>
+            </div>
+
+            <!-- AngularJS: ng-if shows empty-state message when tasks array is empty -->
+            <div ng-if="tasks.length === 0" class="alert"
+                 style="background:#f5ede0; color:var(--text-mid); border:1px solid var(--latte); border-radius:8px;">
+                &#128203; No tasks yet. Use the form above to add the first task!
+            </div>
+
+            <!-- AngularJS: ng-if shows when tasks exist but none match the filter -->
+            <div ng-if="tasks.length > 0 && getFilteredTasks().length === 0"
+                 class="alert"
+                 style="background:#f5ede0; color:var(--text-mid); border:1px solid var(--latte); border-radius:8px;">
+                &#128269; No tasks match that filter. Try selecting "All Tasks".
+            </div>
+
+            <!-- AngularJS: ng-repeat renders one card per filtered task -->
+            <!-- id="task-{{task.id}}" lets jQuery fadeOut find the element by unique ID -->
+            <div class="task-card"
+                 ng-repeat="task in getFilteredTasks() track by task.id"
+                 id="task-{{task.id}}">
+
+                <div class="row align-items-center">
+
+                    <!-- Title + description -->
+                    <div class="col-lg-3 col-md-12 mb-2 mb-lg-0">
+                        <span class="task-title" ng-bind="task.title"></span>
+                        <!-- AngularJS: ng-if hides the description line when empty -->
+                        <div class="task-desc text-muted small mt-1"
+                             ng-if="task.description"
+                             ng-bind="task.description"></div>
+                    </div>
+
+                    <!-- Assigned to -->
+                    <div class="col-lg-2 col-md-3 mb-2 mb-lg-0">
+                        <small style="color:var(--text-light);" class="d-block">Assigned To</small>
+                        <span ng-bind="task.assignedTo"></span>
+                    </div>
+
+                    <!-- Due date -->
+                    <div class="col-lg-2 col-md-3 mb-2 mb-lg-0">
+                        <small style="color:var(--text-light);" class="d-block">Due Date</small>
+                        <span ng-bind="task.dueDate"></span>
+                    </div>
+
+                    <!-- Priority: AngularJS ng-class applies badge color class -->
+                    <div class="col-lg-2 col-md-3 mb-2 mb-lg-0">
+                        <small style="color:var(--text-light);" class="d-block">Priority</small>
+                        <span class="badge badge-pill"
+                              ng-class="getPriorityClass(task.priority)"
+                              ng-bind="task.priority"></span>
+                    </div>
+
+                    <!-- Status badge -->
+                    <div class="col-lg-1 col-md-3 mb-2 mb-lg-0">
+                        <small style="color:var(--text-light);" class="d-block">Status</small>
+                        <span class="badge"
+                              ng-class="task.status === 'Completed' ? 'badge-completed' : 'badge-pending'"
+                              ng-bind="task.status"></span>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="col-lg-2 col-md-12 text-lg-right mt-2 mt-lg-0">
+                        <!-- AngularJS: ng-if hides "Done" for already-completed tasks -->
+                        <button class="btn btn-sm btn-success mr-1 mb-1"
+                                ng-if="task.status !== 'Completed'"
+                                ng-click="markComplete(task)">
+                            &#10003; Done
+                        </button>
+                        <!-- jQuery: deleteTask() fades the card out before removing from scope -->
+                        <button class="btn btn-sm btn-outline-danger mb-1"
+                                ng-click="deleteTask(task)">
+                            &#215; Delete
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            <!-- end ng-repeat -->
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        Employee Logger &mdash; Demo only. All records are fictional; changes stay in your browser.
+    </footer>
+
+    <script src="vendor/jquery.min.js"></script>
+    <script src="vendor/bootstrap.bundle.min.js"></script>
+    <script src="vendor/angular.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
+

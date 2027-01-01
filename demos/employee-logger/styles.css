@@ -1,0 +1,664 @@
+/* ====================================================================
+   Employee Logger — styles.css  |  Coffee Theme
+   Public portfolio demo - fictional records
+   ==================================================================== */
+
+/* ---- CSS Custom Properties: Coffee Palette ---- */
+:root {
+    --espresso:    #2c1a0e;   /* darkest — navbar, hero */
+    --dark-roast:  #3d2312;   /* dark headings */
+    --coffee:      #6f4e37;   /* medium brown */
+    --mocha:       #795548;   /* secondary */
+    --caramel:     #b5651d;   /* accent / buttons */
+    --latte:       #c4a882;   /* warm tan */
+    --cream:       #f5ede0;   /* page background */
+    --milk:        #fdf8f2;   /* card background */
+    --foam:        #ffffff;
+    --text-dark:   #2c1a0e;
+    --text-mid:    #5d4037;
+    --text-light:  #a1887f;
+    --green:       #4a7c59;   /* present / completed */
+    --brick:       #9b3a2a;   /* absent / pending */
+    --shadow-sm:   0 2px 8px  rgba(44, 26, 14, 0.10);
+    --shadow-md:   0 4px 16px rgba(44, 26, 14, 0.16);
+    --shadow-lg:   0 10px 36px rgba(44, 26, 14, 0.24);
+    --radius:      12px;
+    --transition:  all 0.22s ease;
+}
+
+/* ====================================================================
+   BASE
+   ==================================================================== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cream);
+}
+
+/* CSS: cursor pointer on ALL interactive / clickable elements */
+a,
+button,
+.btn,
+select,
+label,
+input[type="radio"],
+input[type="checkbox"],
+input[type="submit"],
+input[type="reset"],
+[role="button"],
+.nav-link,
+.welcome-card,
+.navbar-brand,
+.navbar-toggler,
+.quick-link,
+.status-select,
+.priority-radio,
+.task-card .btn,
+.stat-card {
+    cursor: pointer;
+}
+
+/* ====================================================================
+   NAVBAR (shared across inner pages)
+   ==================================================================== */
+#mainNavbar {
+    background-color: var(--espresso);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    padding: 10px 24px;
+}
+
+#mainNavbar .navbar-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--latte);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+#mainNavbar .navbar-brand:hover { color: var(--foam); }
+
+/* CSS :hover selector on nav links */
+#mainNavbar .nav-link {
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+#mainNavbar .nav-link:hover,
+#mainNavbar .nav-link.active {
+    color: var(--foam);
+    background-color: rgba(255, 255, 255, 0.13);
+}
+
+.navbar-toggler { border-color: rgba(255,255,255,0.3); }
+
+/* ====================================================================
+   MAIN CONTENT WRAPPER (inner pages)
+   ==================================================================== */
+.main-content {
+    flex: 1;
+    padding: 32px 20px 48px;
+}
+
+/* Section card: white card with coffee-toned border accent */
+.section-card {
+    background-color: var(--milk);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.section-card:hover { box-shadow: var(--shadow-md); }
+
+/* CSS: section title with caramel underline */
+.section-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--dark-roast);
+    margin-bottom: 4px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--caramel);
+    display: inline-block;
+}
+
+.section-subtitle {
+    color: var(--text-light);
+    font-size: 0.87rem;
+    margin-top: 6px;
+    margin-bottom: 22px;
+}
+
+/* ====================================================================
+   WELCOME PAGE
+   ==================================================================== */
+body.welcome-page {
+    background: linear-gradient(170deg, #1a0a04 0%, var(--espresso) 55%, #3d2312 100%);
+}
+
+/* Hero header */
+.welcome-hero {
+    padding: 72px 20px 60px;
+    text-align: center;
+}
+
+.brand-logo {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 24px rgba(196, 168, 130, 0.55));
+}
+
+.welcome-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--latte);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.welcome-subtitle {
+    font-size: 1.05rem;
+    color: rgba(196, 168, 130, 0.75);
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+/* Navigation cards section */
+.welcome-cards-section {
+    padding: 0 20px 56px;
+}
+
+/* CSS class: welcome-card is an <a> tag styled as a card */
+.welcome-card {
+    display: block;
+    background-color: var(--milk);
+    border-radius: var(--radius);
+    padding: 36px 28px 32px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    box-shadow: var(--shadow-md);
+    border-bottom: 4px solid var(--caramel);
+    /* CSS transition for hover animation */
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    /* jQuery stagger animation: starts hidden */
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+/* CSS :hover effect on welcome cards */
+.welcome-card:hover {
+    text-decoration: none;
+    color: var(--text-dark);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--foam);
+}
+
+/* jQuery adds .visible class to trigger fade-in (staggered via setTimeout) */
+.welcome-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.welcome-card .card-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.welcome-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark-roast);
+    margin-bottom: 8px;
+}
+
+.welcome-card p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.card-cta {
+    display: inline-block;
+    background-color: var(--caramel);
+    color: var(--foam);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: var(--transition);
+    letter-spacing: 0.3px;
+}
+
+.welcome-card:hover .card-cta {
+    background-color: var(--coffee);
+}
+
+/* Welcome footer */
+.welcome-footer {
+    background-color: rgba(0, 0, 0, 0.35);
+    color: rgba(196, 168, 130, 0.6);
+    text-align: center;
+    padding: 16px;
+    font-size: 0.82rem;
+    margin-top: auto;
+}
+
+/* ====================================================================
+   DASHBOARD — STAT CARDS
+   box-shadow and CSS :hover transition as required
+   ==================================================================== */
+.stat-card {
+    background-color: var(--milk);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--caramel);
+    transition: var(--transition);
+}
+
+/* CSS :hover lifts card */
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dark-roast);
+    line-height: 1;
+}
+
+.stat-number.green  { color: var(--green);   }
+.stat-number.brick  { color: var(--brick);   }
+.stat-number.caramel{ color: var(--caramel); }
+
+.stat-label {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-top: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* Quick-link buttons on dashboard */
+.quick-link {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: var(--transition);
+    border: 2px solid var(--caramel);
+    color: var(--caramel);
+    background: transparent;
+}
+
+.quick-link:hover {
+    background-color: var(--caramel);
+    color: var(--foam);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* ====================================================================
+   ATTENDANCE TABLE
+   CSS :hover on rows, header in dark roast
+   ==================================================================== */
+.attendance-table {
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.attendance-table thead tr {
+    background-color: var(--dark-roast);
+    color: var(--latte);
+}
+
+.attendance-table thead th {
+    font-weight: 600;
+    border: none;
+    padding: 13px 16px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* CSS :hover selector on table rows */
+.attendance-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.attendance-table tbody tr:hover {
+    background-color: #f0e6d8;
+}
+
+.attendance-table tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    border-color: #ede3d4;
+    font-size: 0.92rem;
+}
+
+.status-select {
+    min-width: 120px;
+    max-width: 150px;
+    border-radius: 6px;
+    border-color: var(--latte);
+    font-size: 0.88rem;
+    background-color: var(--milk);
+    color: var(--text-dark);
+}
+
+.status-select:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 0.18rem rgba(181, 101, 29, 0.22);
+}
+
+/* Search input */
+#searchEmployee {
+    border-radius: 25px;
+    padding-left: 18px;
+    border: 2px solid var(--latte);
+    background-color: var(--milk);
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchEmployee:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 0.18rem rgba(181, 101, 29, 0.2);
+    outline: none;
+}
+
+/* CSS class used by jQuery .keyup() filter to hide non-matching rows */
+.hidden-row { display: none !important; }
+
+/* ====================================================================
+   BADGES — custom CSS classes for all status/priority labels
+   ==================================================================== */
+/* Attendance status */
+.badge-present {
+    background-color: var(--green);
+    color: var(--foam);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 0.77rem;
+    font-weight: 600;
+}
+
+.badge-absent {
+    background-color: var(--brick);
+    color: var(--foam);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 0.77rem;
+    font-weight: 600;
+}
+
+/* Task status */
+.badge-pending {
+    background-color: var(--brick);
+    color: var(--foam);
+    padding: 4px 9px;
+    border-radius: 12px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.badge-completed {
+    background-color: var(--green);
+    color: var(--foam);
+    padding: 4px 9px;
+    border-radius: 12px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+/* Priority badge classes: .badge-low, .badge-medium, .badge-high */
+.badge-low {
+    background-color: #8d7c69;
+    color: var(--foam);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.77rem;
+    font-weight: 600;
+}
+
+.badge-medium {
+    background-color: var(--caramel);
+    color: var(--foam);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.77rem;
+    font-weight: 600;
+}
+
+.badge-high {
+    background-color: var(--brick);
+    color: var(--foam);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.77rem;
+    font-weight: 600;
+}
+
+/* ====================================================================
+   TASK FORM CARD
+   ==================================================================== */
+.task-form-card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    background-color: var(--milk);
+}
+
+.task-form-card .card-header {
+    background-color: var(--dark-roast);
+    color: var(--latte);
+    font-weight: 600;
+    font-size: 0.97rem;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+    padding: 13px 22px;
+}
+
+.task-form-card .card-body { padding: 26px; }
+
+/* form-control coffee styling */
+.form-control {
+    border: 2px solid #d9cdbf;
+    border-radius: 8px;
+    background-color: var(--foam);
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 0.18rem rgba(181, 101, 29, 0.2);
+    background-color: var(--foam);
+    color: var(--text-dark);
+    outline: none;
+}
+
+/* Priority radio group */
+.priority-group {
+    display: flex;
+    gap: 18px;
+    padding-top: 6px;
+    flex-wrap: wrap;
+}
+
+.priority-radio {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: normal;
+    margin: 0;
+    transition: var(--transition);
+}
+
+.priority-radio input[type="radio"] { width: 15px; height: 15px; margin: 0; }
+
+/* ====================================================================
+   TASK CARDS (list)
+   CSS :hover, box-shadow, transition as required
+   ==================================================================== */
+.task-card {
+    background-color: var(--milk);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--caramel);
+    transition: var(--transition);
+}
+
+/* CSS :hover selector on task cards */
+.task-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(3px);
+}
+
+.task-title {
+    font-size: 0.97rem;
+    color: var(--dark-roast);
+    display: block;
+    font-weight: 600;
+}
+
+.task-desc {
+    line-height: 1.4;
+    max-height: 34px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ====================================================================
+   BUTTONS — coffee-toned overrides
+   ==================================================================== */
+.btn-primary {
+    background-color: var(--caramel);
+    border-color: var(--caramel);
+    color: var(--foam);
+    border-radius: 7px;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--coffee);
+    border-color: var(--coffee);
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: var(--green);
+    border-color: var(--green);
+    transition: var(--transition);
+}
+
+.btn-success:hover {
+    background-color: #3d6b4a;
+    border-color: #3d6b4a;
+    transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+    color: var(--mocha);
+    border-color: var(--latte);
+    transition: var(--transition);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--cream);
+    color: var(--dark-roast);
+    border-color: var(--mocha);
+}
+
+.btn-outline-danger {
+    color: var(--brick);
+    border-color: var(--brick);
+    transition: var(--transition);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--brick);
+    color: var(--foam);
+    transform: translateY(-1px);
+}
+
+#markAllPresent {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: var(--foam);
+    border-radius: 7px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+#markAllPresent:hover {
+    background-color: #3d6b4a;
+    transform: translateY(-1px);
+}
+
+/* ====================================================================
+   FOOTER (inner pages)
+   ==================================================================== */
+.app-footer {
+    background-color: var(--espresso);
+    color: rgba(196, 168, 130, 0.65);
+    text-align: center;
+    padding: 16px;
+    font-size: 0.83rem;
+    margin-top: auto;
+    letter-spacing: 0.2px;
+}
+
+/* ====================================================================
+   RESPONSIVE
+   ==================================================================== */
+@media (max-width: 768px) {
+    .section-card    { padding: 20px 16px; }
+    .stat-number     { font-size: 2.4rem; }
+    .task-card       { padding: 14px; }
+    .status-select   { max-width: 100%; width: 100%; }
+    .priority-group  { gap: 12px; }
+    .welcome-title   { font-size: 2rem; }
+    .brand-logo      { font-size: 3.8rem; }
+    .welcome-hero    { padding: 50px 20px 44px; }
+}
+
+@media (max-width: 480px) {
+    .section-title  { font-size: 1.2rem; }
+    .stat-number    { font-size: 2rem; }
+    .welcome-title  { font-size: 1.7rem; }
+}
+
