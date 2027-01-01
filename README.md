@@ -11,6 +11,7 @@ New projects will be added here with their source directory, technology stack, a
 | Date | Project | Stack | Source | Live demo |
 | --- | --- | --- | --- | --- |
 | — | Portfolio setup | HTML, CSS | [Home](index.html) | [Live portfolio](https://muhammadsharjeelantal.github.io/daily-projects/) |
+| 2027-01-01 | Word Loom — letter wheel puzzle | HTML, CSS, JavaScript | [Source](projects/2027-01-01-word-loom/) | [Play](https://muhammadsharjeelantal.github.io/daily-projects/projects/2027-01-01-word-loom/) |
 
 ## How this repository works
 
