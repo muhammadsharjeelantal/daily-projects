@@ -12,6 +12,7 @@ New projects will be added here with their source directory, technology stack, a
 | --- | --- | --- | --- | --- |
 | — | Portfolio setup | HTML, CSS | [Home](index.html) | [Live portfolio](https://muhammadsharjeelantal.github.io/daily-projects/) |
 | 2027-01-01 | Word Loom — letter wheel puzzle | HTML, CSS, JavaScript | [Source](projects/2027-01-01-word-loom/) | [Play](https://muhammadsharjeelantal.github.io/daily-projects/projects/2027-01-01-word-loom/) |
+| 2027-01-02 | Path Lab — graph search visualizer | HTML, CSS, JavaScript | [Source](projects/2027-01-02-path-lab/) | [Open demo](https://muhammadsharjeelantal.github.io/daily-projects/projects/2027-01-02-path-lab/) |
 
 ## How this repository works
 

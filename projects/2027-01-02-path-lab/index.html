@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b26"><meta name="description" content="Interactive pathfinding laboratory: build maps and compare BFS, Dijkstra and A-star.">
+<title>Path Lab — Interactive Pathfinding Visualizer</title>
+<link rel="stylesheet" href="style.css?v=1"><script src="engine.js?v=1" defer></script><script src="app.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the lab</a>
+<header class="top"><a class="brand" href="./" aria-label="Path Lab home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M8 27V11h19M8 27h13V17h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="27" r="3.5" fill="currentColor"/><circle cx="27" cy="11" r="3.5" fill="currentColor"/></svg></span><span>PATH<span class="accent">LAB</span><small>ALGORITHM STUDIO</small></span></a><div class="header-right"><span class="pill"><i></i> RUNS LOCALLY</span><a href="../../" class="back">← Daily projects</a></div></header>
+<main class="container" id="lab">
+<section class="intro"><div><div class="eyebrow">01 / THE ROUTE FINDING EXPERIMENT</div><h1>Find the <span>better path.</span></h1><p>Draw obstacles, change terrain and watch three real graph-search algorithms discover a route. Shortest is not always cheapest.</p></div><div class="intro-note"><strong>3</strong><span>algorithms<br>one shared map</span></div></section>
+<div class="workspace">
+<aside class="controls panel" aria-label="Map and playback controls">
+<div class="panel-heading"><span class="panel-number">01</span><div><h2>Build your map</h2><p>Choose a brush, then paint the grid.</p></div></div>
+<label for="preset" class="label">Map preset</label><select id="preset"><option value="weighted">Weighted shortcut</option><option value="maze">Maze challenge</option><option value="tiny">Tiny 2 × 3 example</option><option value="blocked">No route</option><option value="blank">Blank canvas</option><option value="custom" disabled>Custom map</option></select>
+<div class="label brush-label">Brush <span>tap or drag</span></div>
+<div class="brushes" role="group" aria-label="Map brushes">
+<button class="brush active" data-tool="wall" aria-pressed="true"><span class="swatch wall"></span>Wall<span class="brush-cost">∞</span></button>
+<button class="brush" data-tool="mud" aria-pressed="false"><span class="swatch mud">5</span>Mud<span class="brush-cost">5</span></button>
+<button class="brush" data-tool="water" aria-pressed="false"><span class="swatch water">9</span>Water<span class="brush-cost">9</span></button>
+<button class="brush" data-tool="erase" aria-pressed="false"><span class="swatch plain"></span>Erase<span class="brush-cost">1</span></button>
+<button class="brush" data-tool="start" aria-pressed="false"><span class="swatch start">S</span>Start</button>
+<button class="brush" data-tool="goal" aria-pressed="false"><span class="swatch goal">G</span>Goal</button>
+</div>
+<button id="clearMap" class="minor wide">Clear terrain</button>
+<hr>
+<div class="panel-heading"><span class="panel-number">02</span><div><h2>Search settings</h2><p>Choose how to explore the map.</p></div></div>
+<label class="label" for="algorithm">Algorithm</label><select id="algorithm"><option value="bfs">Breadth-first search (BFS)</option><option value="dijkstra">Dijkstra's algorithm</option><option value="astar">A* search</option></select>
+<div class="label speed-label"><label for="speed">Animation speed</label><output id="speedOutput" for="speed">Fast</output></div><input id="speed" type="range" min="1" max="5" value="4" aria-label="Animation speed">
+<div class="playback"><button id="run" class="primary">▶ Run search</button><button id="pause" class="minor" disabled>Pause</button><button id="step" class="minor">Step</button></div>
+<button id="resetSearch" class="minor wide">Reset search</button>
+</aside>
+<section class="map-panel panel" aria-labelledby="mapTitle">
+<div class="map-header"><div><div class="eyebrow subtle">LIVE SIMULATION</div><h2 id="mapTitle">Search canvas</h2></div><span class="badge" id="mapSize">10 × 14 GRID</span></div>
+<div class="map-frame"><div id="grid" class="grid" role="grid" aria-label="Editable pathfinding grid" aria-describedby="keyboardTip"></div></div>
+<div class="legend" aria-label="Map legend"><span><i class="swatch start">S</i>Start</span><span><i class="swatch goal">G</i>Goal</span><span><i class="swatch wall"></i>Wall</span><span><i class="swatch mud">5</i>Mud</span><span><i class="swatch water">9</i>Water</span><span><i class="swatch visited"></i>Visited</span><span><i class="swatch route"></i>Route</span></div>
+<div class="status-box"><span class="signal" id="signal"></span><div><strong id="status" role="status" aria-live="polite">Ready to explore</strong><p id="statusDetail">Run a search to see the order of visited cells and the final route.</p></div></div>
+<p class="keyboard-tip" id="keyboardTip">Keyboard: Tab to the grid, use arrow keys to move between cells, then Enter or Space to apply the selected brush.</p>
+<div class="metrics"><div><small>VISITED</small><strong id="visitedMetric">—</strong><span>expanded nodes</span></div><div><small>STEPS</small><strong id="stepsMetric">—</strong><span>moves along route</span></div><div><small>COST</small><strong id="costMetric">—</strong><span>terrain total</span></div></div>
+</section>
+</div>
+<section class="compare panel" aria-labelledby="compareTitle">
+<div class="compare-head"><div><div class="eyebrow subtle">03 / ALGORITHM BENCHMARK</div><h2 id="compareTitle">Same grid. Different decisions.</h2><p>Compute all three without animation to compare their actual results.</p></div><button class="primary" id="compare">Compare all algorithms</button></div>
+<div class="table-scroll"><table><thead><tr><th>Algorithm</th><th>Visited</th><th>Steps</th><th>Cost</th><th>Guarantee</th></tr></thead><tbody id="results"><tr><th>BFS</th><td>—</td><td>—</td><td>—</td><td>Fewest moves</td></tr><tr><th>Dijkstra</th><td>—</td><td>—</td><td>—</td><td>Lowest cost</td></tr><tr><th>A*</th><td>—</td><td>—</td><td>—</td><td>Lowest cost</td></tr></tbody></table></div><p class="comparison-note" id="compareNote" role="status">Tip: try the Weighted shortcut or Tiny example to see why minimum steps can differ from minimum cost.</p>
+</section>
+<section class="explain"><article><div class="algo-num">01</div><h3>Breadth-first search</h3><p>Explores the grid layer by layer using a FIFO queue. Finds the fewest moves, regardless of terrain cost.</p><code>priority = number of moves</code></article><article><div class="algo-num">02</div><h3>Dijkstra</h3><p>Expands the lowest accumulated cost first using a priority queue. Finds the cheapest route for positive costs.</p><code>priority = g(n)</code></article><article><div class="algo-num">03</div><h3>A* search</h3><p>Combines the accumulated cost with a Manhattan-distance estimate to the goal. This admissible heuristic preserves optimal cost on this grid.</p><code>priority = g(n) + h(n)</code></article></section>
+<footer><span>PATH LAB • Original interactive learning project</span><span>Four-direction movement · Start cell excluded from cost · No account needed</span></footer>
+</main></body></html>
