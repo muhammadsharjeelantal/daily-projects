@@ -119,9 +119,9 @@ $("closeHelp").addEventListener("click",()=>$("helpDialog").close());
 $("reset").addEventListener("click",()=>$("resetDialog").showModal());
 $("cancelReset").addEventListener("click",()=>$("resetDialog").close());
 $("confirmReset").addEventListener("click",()=>{state=E.fresh();wheel=current().letters;selected=[];save();renderAll();$("resetDialog").close();notify("A fresh start!");});
-document.addEventListener("keydown",e=>{
+$("selection").addEventListener("keydown",e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||$("helpDialog").open||$("resetDialog").open||E.isComplete(state))return;
- if(e.key==="Enter"&&selected.length){e.preventDefault();submit();}
+ if(e.key==="Enter"&&selected.length>=2){e.preventDefault();submit();}
  else if(e.key==="Backspace"){e.preventDefault();selected.pop();renderSelection();}
  else if(e.key==="Escape"){clearSelection();}
  else if(/^[a-z]$/i.test(e.key)&&!e.repeat){const i=[...wheel].findIndex((v,n)=>v===e.key.toUpperCase()&&!selected.includes(n));if(i>=0){e.preventDefault();selected.push(i);renderSelection();}}

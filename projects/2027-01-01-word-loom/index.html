@@ -35,21 +35,21 @@
 
     <div class="wheel-panel">
       <div class="wheel-top"><div><p class="section-label">LETTER WHEEL</p><p class="wheel-caption">Swipe or tap the letters</p></div><button id="shuffle" class="shuffle-button" type="button" aria-label="Shuffle letters"><span aria-hidden="true">⤨</span><span>SHUFFLE</span></button></div>
-      <div class="selection" id="selection" aria-live="polite" aria-label="Selected letters">—</div>
+      <div class="selection" id="selection" tabindex="0" role="group" aria-label="Keyboard word entry" aria-describedby="keyboardTip" aria-live="polite">—</div>
       <div class="dial" id="dial" aria-label="Letter selection wheel">
         <svg class="trace" id="trace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="path" points="" fill="none" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
         <div id="letterButtons" class="letter-buttons"></div>
         <button id="submitWord" class="submit-word" type="button" aria-label="Submit word"><span aria-hidden="true">✓</span><small>SUBMIT</small></button>
       </div>
       <p class="feedback" id="feedback" role="status" aria-live="polite">Find your first word!</p>
-      <p class="keyboard-tip">Keyboard: type letters, Enter to submit, Backspace to edit.</p>
+      <p class="keyboard-tip" id="keyboardTip">Keyboard: focus the word entry above the wheel, type letters, Enter to submit, Backspace to edit.</p>
     </div>
   </section>
   <footer class="bottom"><a href="../../" aria-label="Return to Daily Projects">‹ Daily Projects</a><span>15 HAND-CRAFTED PUZZLES · SAVED ON THIS DEVICE</span><button id="reset" type="button" class="text-button">Restart game</button></footer>
 </main>
 <dialog id="helpDialog" aria-labelledby="helpHeading">
   <h2 id="helpHeading">How to play</h2>
-  <p>Drag a line through the letter wheel, or tap letters in order and press Submit. You can also type on your keyboard.</p>
+  <p>Drag a line through the letter wheel, or tap letters in order and press Submit. To type a word, focus the word entry above the wheel, type letters, and press Enter.</p>
   <ol><li>Find all six hidden words on each crossword.</li><li>Correct words earn 10 coins; extra words earn 3 coins.</li><li>Shuffle for free, or spend 15 coins to reveal one letter.</li><li>Complete a level to unlock the next puzzle and earn 15 extra coins.</li></ol>
   <p>Your game is saved in this browser. No account, ads or purchases.</p>
   <button type="button" id="closeHelp" class="dialog-button">Let's play</button>

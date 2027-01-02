@@ -123,3 +123,6 @@ dialog p,dialog li{font:500 14px/1.6 system-ui,sans-serif}
   .wheel-caption{margin:3px 0}.selection{min-height:36px;padding:5px 12px;font-size:20px}
   .feedback{margin-top:7px}.keyboard-tip{font-size:10px}
 }
+
+/* Keyboard shortcuts are scoped to this focusable word-entry display. */
+.selection:focus-visible{outline:3px solid #fff1b8;outline-offset:4px}
